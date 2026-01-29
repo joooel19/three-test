@@ -8,6 +8,7 @@ const MODEL_SCALE = 1;
 export class Rock extends Flower {
   constructor(scale: number) {
     super();
+    this.userData.mapColor = '#e0c781';
     this.loadAndAttachOBJModel({
       basePath: MODEL_PATH,
       externalScale: scale,

@@ -8,6 +8,7 @@ const MODEL_SCALE = 0.1;
 export class AnemoneFlower extends Flower {
   constructor(scale: number) {
     super();
+    this.userData.mapColor = 'rgb(238, 237, 235)';
     this.loadAndAttachOBJModel({
       basePath: MODEL_PATH,
       externalScale: scale,

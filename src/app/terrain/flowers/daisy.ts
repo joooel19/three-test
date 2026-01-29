@@ -8,6 +8,7 @@ const MODEL_SCALE = 0.2;
 export class Daisy extends Flower {
   constructor(scale: number) {
     super();
+    this.userData.mapColor = '#f5f5f5';
     this.loadAndAttachOBJModel({
       basePath: MODEL_PATH,
       externalScale: scale,

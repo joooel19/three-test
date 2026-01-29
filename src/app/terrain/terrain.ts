@@ -8,6 +8,7 @@ import { createChunkEntry, NoiseRanges } from './terrain-chunk-factory';
 import { computeNoiseRanges, makeKey } from './terrain-utilities';
 import { terrainOptions, TerrainOptions } from './terrain-options';
 import { Tree, TreePreset } from './tree';
+import { Flower } from './flowers/flower';
 
 type MapObjectType = 'tree' | 'flower' | 'bush';
 
@@ -40,7 +41,7 @@ export class Terrain extends THREE.Group {
         this.baseOakTrees.push(Tree.create(type, seed, '#2e8b57'));
       }
       for (const type of ['Aspen Medium', 'Aspen Large'] as TreePreset[]) {
-        this.baseAspenTrees.push(Tree.create(type, seed, '#9fd98f'));
+        this.baseAspenTrees.push(Tree.create(type, seed, '#ddb52f'));
       }
       for (const type of ['Pine Medium', 'Pine Large'] as TreePreset[]) {
         this.basePineTrees.push(Tree.create(type, seed, '#1f5a1f'));
@@ -219,6 +220,8 @@ export class Terrain extends THREE.Group {
         let mapColor = 'hsl(80, 100%, 25%)';
         if (object instanceof Tree) {
           type = object.isBush ? 'bush' : 'tree';
+          ({ mapColor } = object);
+        } else if (object instanceof Flower) {
           ({ mapColor } = object);
         }
         out.push({ x: pos.x, y: pos.y, z: pos.z, type, mapColor });

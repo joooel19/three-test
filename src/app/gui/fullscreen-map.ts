@@ -136,9 +136,9 @@ export class FullscreenMap {
       mapColor: string;
     }>,
   ) {
-    const flowerSize = Math.max(2, resolution * 0.003);
-    const bushSize = Math.max(3, resolution * 0.006);
-    const treeSize = Math.max(4, resolution * 0.01);
+    const flowerSize = resolution * 0.002;
+    const bushSize = resolution * 0.005;
+    const treeSize = resolution * 0.01;
     for (const item of objects) {
       const dx = item.x - playerPos.x;
       const dz = item.z - playerPos.z;

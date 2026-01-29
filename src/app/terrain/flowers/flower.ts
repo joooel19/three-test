@@ -6,6 +6,9 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader';
 type ModelKey = string;
 
 export abstract class Flower extends THREE.Group {
+  get mapColor(): string {
+    return String(this.userData.mapColor);
+  }
   private static modelCache: Map<ModelKey, Promise<THREE.Group>> = new Map();
 
   dispose(): void {

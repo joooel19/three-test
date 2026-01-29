@@ -8,6 +8,7 @@ const MODEL_SCALE = 1;
 export class DandelionFlower extends Flower {
   constructor(scale: number) {
     super();
+    this.userData.mapColor = '#fafafa';
     this.loadAndAttachOBJModel({
       basePath: MODEL_PATH,
       externalScale: scale,

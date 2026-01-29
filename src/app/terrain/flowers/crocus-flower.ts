@@ -8,6 +8,7 @@ const MODEL_SCALE = 0.1;
 export class CrocusFlower extends Flower {
   constructor(scale: number) {
     super();
+    this.userData.mapColor = '#a354ec';
     this.loadAndAttachOBJModel({
       basePath: MODEL_PATH,
       externalScale: scale,
