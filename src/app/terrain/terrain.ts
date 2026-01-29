@@ -33,17 +33,18 @@ export class Terrain extends THREE.Group {
     this.noiseGenerator = new NoiseGenerator();
     // Pre-generate a small pool of tree prototypes to clone per-chunk
     for (let index = 0; index < this.options.treePoolSize / 2; index += 1) {
+      const seed = 42 + index;
       for (const type of ['Oak Medium', 'Oak Large'] as TreePreset[]) {
-        this.baseOakTrees.push(Tree.create(type));
+        this.baseOakTrees.push(Tree.create(type, seed));
       }
       for (const type of ['Aspen Medium', 'Aspen Large'] as TreePreset[]) {
-        this.baseAspenTrees.push(Tree.create(type));
+        this.baseAspenTrees.push(Tree.create(type, seed));
       }
       for (const type of ['Pine Medium', 'Pine Large'] as TreePreset[]) {
-        this.basePineTrees.push(Tree.create(type));
+        this.basePineTrees.push(Tree.create(type, seed));
       }
       for (const type of ['Bush 1', 'Bush 3'] as TreePreset[]) {
-        this.baseBushes.push(Tree.create(type));
+        this.baseBushes.push(Tree.create(type, seed));
       }
     }
     const sampleChunks = 4;

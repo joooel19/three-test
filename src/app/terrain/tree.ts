@@ -4,10 +4,10 @@ import { Tree as BaseTree, TreePreset } from '@dgreenheck/ez-tree';
 export type TreePreset = keyof typeof TreePreset;
 
 export class Tree extends THREE.LOD {
-  static create(type: TreePreset): Tree {
+  static create(type: TreePreset, seed: number): Tree {
     const treePrototype = new BaseTree();
     treePrototype.loadPreset(type);
-    treePrototype.options.seed = Math.random() * 12_345;
+    treePrototype.options.seed = seed;
     treePrototype.generate();
 
     const tree = new Tree();
