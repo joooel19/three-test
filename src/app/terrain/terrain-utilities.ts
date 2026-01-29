@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { NoiseGenerator } from './noise';
 import { fragmentShader, vertexShader } from './terrain-shaders';
+import { rng } from '../../util/rng';
 
 export function smoothStep(value: number, edgeLo: number, edgeHi: number) {
   const tval = Math.max(
@@ -14,7 +15,7 @@ export function createNoiseMaterial(waterLevel: number) {
   const noiseSize = 256;
   const noiseData = new Uint8Array(noiseSize * noiseSize);
   for (let index = 0; index < noiseData.length; index += 1)
-    noiseData[index] = Math.floor(Math.random() * 256);
+    noiseData[index] = rng.int(256);
   const noiseTex = new THREE.DataTexture(
     noiseData,
     noiseSize,

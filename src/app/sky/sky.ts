@@ -2,6 +2,7 @@ import * as Cloud from './cloud';
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky';
 import { Water } from 'three/examples/jsm/objects/Water';
+import { rng } from '../../util/rng';
 
 export class SkyController extends THREE.Group {
   public sun: THREE.Vector3;
@@ -25,7 +26,7 @@ export class SkyController extends THREE.Group {
   private readonly color: string = '#ffffff';
 
   private static rand(min: number, max: number) {
-    return Math.random() * (max - min) + min;
+    return rng.float(min, max);
   }
 
   constructor() {

@@ -39,6 +39,7 @@ export default defineConfig(
       'max-lines-per-function': 'off',
       'max-params': ['warn', 5],
       'max-statements': ['warn', 50],
+      'no-bitwise': 'off',
       'no-console': 'off',
       'no-continue': 'off',
       'no-inline-comments': [
@@ -151,6 +152,7 @@ export default defineConfig(
       'unicorn/no-for-loop': 'off',
       'unicorn/no-negated-condition': 'off',
       'unicorn/no-null': 'off',
+      'unicorn/number-literal-case': 'off',
       'unicorn/prefer-query-selector': 'off',
       'unicorn/switch-case-braces': 'off',
     },

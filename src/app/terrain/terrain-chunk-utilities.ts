@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { rng } from '../../util/rng';
 import { Grass } from './grass/grass';
 import { NoiseGenerator } from './noise';
 import { Daisy } from './flowers/daisy';
@@ -116,12 +117,14 @@ export function generateTreesForChunk(
 
   const margin = options.cellSize;
   for (let ti = 0; ti < treeCount; ti += 1) {
-    const rx =
-      Math.random() * (options.chunkPlaneWidth - margin * 2) -
-      (options.chunkPlaneWidth / 2 - margin);
-    const rz =
-      Math.random() * (options.chunkPlaneDepth - margin * 2) -
-      (options.chunkPlaneDepth / 2 - margin);
+    const rx = rng.float(
+      -(options.chunkPlaneWidth / 2 - margin),
+      options.chunkPlaneWidth / 2 - margin,
+    );
+    const rz = rng.float(
+      -(options.chunkPlaneDepth / 2 - margin),
+      options.chunkPlaneDepth / 2 - margin,
+    );
     const worldX = options.centerX + rx;
     const worldZ = options.centerZ + rz;
     const y = options.sampleFromHeightData(worldX, worldZ);
@@ -178,11 +181,10 @@ export function generateTreesForChunk(
       else chosenArray = options.basePineTrees;
     }
 
-    const pickIndex =
-      Math.floor(Math.random() * chosenArray.length) % chosenArray.length;
+    const pickIndex = rng.int(chosenArray.length) % chosenArray.length;
     const prototype = chosenArray[pickIndex];
     const treeClone = prototype.clone(true);
-    const scaleFactor = 0.6 + Math.random();
+    const scaleFactor = 0.6 + rng.random();
     treeClone.scale.set(scaleFactor, scaleFactor, scaleFactor);
     treeClone.position.set(worldX, y - 1, worldZ);
     objects.push(treeClone);
@@ -227,12 +229,14 @@ export function generateFlowersForChunk(
     Rock,
   ];
   for (let fi = 0; fi < flowersCount; fi += 1) {
-    const rx =
-      Math.random() * (options.chunkPlaneWidth - flowerMargin * 2) -
-      (options.chunkPlaneWidth / 2 - flowerMargin);
-    const rz =
-      Math.random() * (options.chunkPlaneDepth - flowerMargin * 2) -
-      (options.chunkPlaneDepth / 2 - flowerMargin);
+    const rx = rng.float(
+      -(options.chunkPlaneWidth / 2 - flowerMargin),
+      options.chunkPlaneWidth / 2 - flowerMargin,
+    );
+    const rz = rng.float(
+      -(options.chunkPlaneDepth / 2 - flowerMargin),
+      options.chunkPlaneDepth / 2 - flowerMargin,
+    );
     const worldX = options.centerX + rx;
     const worldZ = options.centerZ + rz;
     const y = options.sampleFromHeightData(worldX, worldZ);
@@ -243,8 +247,8 @@ export function generateFlowersForChunk(
     );
     const slope = Math.abs(hNeighbor - y) / options.cellSize;
     if (slope > 0.6) continue;
-    const scaleFactor = 0.8 + Math.random() * 0.4;
-    const pickIndex = Math.floor(Math.random() * flowerConstructors.length);
+    const scaleFactor = 0.8 + rng.random() * 0.4;
+    const pickIndex = rng.int(flowerConstructors.length);
     const ChosenFlower = flowerConstructors[pickIndex];
     const flowerObject: THREE.Object3D = new ChosenFlower(scaleFactor);
     flowerObject.position.set(worldX, y, worldZ);

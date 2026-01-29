@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { rng } from '../../../util/rng';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader';
 
@@ -135,8 +136,8 @@ export abstract class Flower extends THREE.Group {
     lod.addLevel(new THREE.Object3D(), lodFar);
 
     this.add(lod);
-    this.rotation.y = Math.random() * Math.PI * 2;
-    const scaleVariable = 0.8 + Math.random() * 0.6;
+    this.rotation.y = rng.float(0, Math.PI * 2);
+    const scaleVariable = 0.8 + rng.random() * 0.6;
     this.scale.set(
       scaleVariable * externalScale,
       scaleVariable * externalScale,

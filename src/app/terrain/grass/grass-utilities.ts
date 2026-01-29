@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { rng } from '../../../util/rng';
 
 const MAX_GRASS_HEIGHT = 256;
 
@@ -34,8 +35,8 @@ export function populateInstanceAttributes(options: {
 
   for (let index = 0; index < instancesLocal; index++) {
     indices[index] = (index / instancesLocal) * 65_535;
-    const x = Math.random() * width - width / 2;
-    const z = Math.random() * width - width / 2;
+    const x = rng.float(-width / 2, width / 2);
+    const z = rng.float(-width / 2, width / 2);
     const y = sampleHeight(centerX + x, centerZ + z);
 
     // Do not place grass above the configured maximum height.
@@ -64,12 +65,12 @@ export function populateInstanceAttributes(options: {
     offsets[offsetBase + 0] = x;
     offsets[offsetBase + 1] = y;
     offsets[offsetBase + 2] = z;
-    const angleRoot = Math.PI - Math.random() * (2 * Math.PI);
+    const angleRoot = rng.float(-Math.PI, Math.PI);
     const halfBase = placedCount * 2;
     halfRootAngles[halfBase + 0] = Math.sin(0.5 * angleRoot) * 32_767;
     halfRootAngles[halfBase + 1] = Math.cos(0.5 * angleRoot) * 32_767;
     scales[placedCount] =
-      ((index % 3 !== 0 ? 2 + Math.random() * 1.25 : 2 + Math.random()) / 4) *
+      ((index % 3 !== 0 ? 2 + rng.random() * 1.25 : 2 + rng.random()) / 4) *
       65_535;
     placedCount++;
   }

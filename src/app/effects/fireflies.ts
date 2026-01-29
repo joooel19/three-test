@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { rng } from '../../util/rng';
 
 export interface FirefliesOptions {
   count: number;
@@ -48,23 +49,23 @@ export class Fireflies extends THREE.Object3D {
     const base = index * 3;
     const radius =
       this.minDistance +
-      Math.random() * Math.max(0, this.maxDistance - this.minDistance);
-    const phi = Math.random() * Math.PI * 2;
-    const theta = (Math.random() - 0.5) * Math.PI * 0.5;
+      rng.random() * Math.max(0, this.maxDistance - this.minDistance);
+    const phi = rng.random() * Math.PI * 2;
+    const theta = (rng.random() - 0.5) * Math.PI * 0.5;
     const x = Math.cos(phi) * Math.cos(theta) * radius;
     const z = Math.sin(phi) * Math.cos(theta) * radius;
-    const y = (Math.random() - 0.2) * 2;
+    const y = (rng.random() - 0.2) * 2;
 
     this.spheres[index].position.set(x, y, z);
 
-    const speed = 0.5 + Math.random() * 1.5;
+    const speed = 0.5 + rng.random() * 1.5;
     this.velocities[base] =
-      (x / (radius + 0.0001)) * speed + (Math.random() - 0.5) * 0.1;
-    this.velocities[base + 1] = (Math.random() - 0.5) * 0.2;
+      (x / (radius + 0.0001)) * speed + (rng.random() - 0.5) * 0.1;
+    this.velocities[base + 1] = (rng.random() - 0.5) * 0.2;
     this.velocities[base + 2] =
-      (z / (radius + 0.0001)) * speed + (Math.random() - 0.5) * 0.1;
+      (z / (radius + 0.0001)) * speed + (rng.random() - 0.5) * 0.1;
 
-    this.life[index] = 2 + Math.random() * 6;
+    this.life[index] = 2 + rng.random() * 6;
   }
 
   public update(dt: number, playerPosition: THREE.Vector3): void {

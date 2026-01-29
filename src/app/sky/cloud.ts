@@ -1,9 +1,6 @@
 import * as THREE from 'three';
 import { ImprovedNoise } from 'three/examples/jsm/math/ImprovedNoise.js';
-
-function getRandomArbitrary(min: number, max: number): number {
-  return Math.random() * (max - min) + min;
-}
+import { rng } from '../../util/rng';
 
 export class CloudVolume extends THREE.Mesh {
   private static readonly color: string = '#fff';
@@ -148,18 +145,14 @@ export class CloudVolume extends THREE.Mesh {
         opacity: { value: 0.1 },
         range: { value: 0.1 },
         steps: { value: 10 },
-        threshold: { value: getRandomArbitrary(0.2, 0.4) },
+        threshold: { value: rng.float(0.2, 0.4) },
       },
       vertexShader,
     });
 
     const geometry = new THREE.BoxGeometry(1, 1, 1);
     super(geometry, material);
-    this.scale.set(
-      getRandomArbitrary(100, 300),
-      getRandomArbitrary(16, 48),
-      getRandomArbitrary(100, 260),
-    );
+    this.scale.set(rng.float(100, 300), rng.float(16, 48), rng.float(100, 260));
 
     this.position.copy(position);
   }
