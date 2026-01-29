@@ -7,7 +7,7 @@ type TerrainLike = {
     x: number;
     y: number;
     z: number;
-    type: 'tree' | 'flower';
+    type: 'tree' | 'flower' | 'bush';
   }>;
 };
 
@@ -142,10 +142,11 @@ export class FullscreenMap {
       x: number;
       y: number;
       z: number;
-      type: 'tree' | 'flower';
+      type: 'tree' | 'flower' | 'bush';
     }>,
   ) {
     const flowerSize = Math.max(2, resolution * 0.003);
+    const bushSize = Math.max(3, resolution * 0.006);
     const treeSize = Math.max(4, resolution * 0.01);
     for (const item of objects) {
       const dx = item.x - playerPos.x;
@@ -155,13 +156,10 @@ export class FullscreenMap {
       if (px < 0 || px >= resolution || py < 0 || py >= resolution) continue;
       this.context.beginPath();
       this.context.fillStyle = 'hsl(80, 100%, 25%)';
-      this.context.arc(
-        px,
-        py,
-        item.type === 'tree' ? treeSize : flowerSize,
-        0,
-        Math.PI * 2,
-      );
+      let radius = flowerSize;
+      if (item.type === 'tree') radius = treeSize;
+      else if (item.type === 'bush') radius = bushSize;
+      this.context.arc(px, py, radius, 0, Math.PI * 2);
       this.context.fill();
     }
   }

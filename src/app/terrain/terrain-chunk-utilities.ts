@@ -70,7 +70,6 @@ export function generateTreesForChunk(
     baseOakTrees: THREE.LOD[];
     baseAspenTrees: THREE.LOD[];
     basePineTrees: THREE.LOD[];
-    baseBushes: THREE.LOD[];
     centerX: number;
     centerZ: number;
     chunkPlaneWidth: number;
@@ -83,8 +82,7 @@ export function generateTreesForChunk(
   const totalPrototypes =
     options.baseOakTrees.length +
     options.baseAspenTrees.length +
-    options.basePineTrees.length +
-    options.baseBushes.length;
+    options.basePineTrees.length;
   if (totalPrototypes === 0) return objects;
 
   const tx = options.centerX / options.cellSize;
@@ -146,11 +144,7 @@ export function generateTreesForChunk(
       ...treeNoiseOptions,
       offsetZ: options.seed + 11_000,
     });
-    const bushScore = options.noiseGenerator.sampleOctaves(px, pz, {
-      ...treeNoiseOptions,
-      offsetZ: options.seed + 12_000,
-    });
-    const speciesScores = [pineScore, aspenScore, oakScore, bushScore];
+    const speciesScores = [pineScore, aspenScore, oakScore];
     const speciesIndex = speciesScores.indexOf(Math.max(...speciesScores));
 
     // Select a prototype from the chosen species, falling back if empty
@@ -165,17 +159,12 @@ export function generateTreesForChunk(
       case 2:
         chosenArray = options.baseOakTrees;
         break;
-      case 3:
-        chosenArray = options.baseBushes;
-        break;
       default:
         chosenArray = options.baseOakTrees;
     }
 
     if (chosenArray.length === 0) {
-      if (options.baseBushes.length > 0) chosenArray = options.baseBushes;
-      else if (options.baseOakTrees.length > 0)
-        chosenArray = options.baseOakTrees;
+      if (options.baseOakTrees.length > 0) chosenArray = options.baseOakTrees;
       else if (options.baseAspenTrees.length > 0)
         chosenArray = options.baseAspenTrees;
       else chosenArray = options.basePineTrees;

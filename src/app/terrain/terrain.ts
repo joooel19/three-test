@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+
 import { TerrainChunk } from './terrain-chunk';
 import { Grass } from './grass/grass';
 import { NoiseGenerator } from './noise';
@@ -7,6 +8,8 @@ import { createChunkEntry, NoiseRanges } from './terrain-chunk-factory';
 import { computeNoiseRanges, makeKey } from './terrain-utilities';
 import { terrainOptions, TerrainOptions } from './terrain-options';
 import { Tree, TreePreset } from './tree';
+
+type MapObjectType = 'tree' | 'flower' | 'bush';
 
 export class Terrain extends THREE.Group {
   private options: TerrainOptions = terrainOptions;
@@ -199,18 +202,16 @@ export class Terrain extends THREE.Group {
     x: number;
     y: number;
     z: number;
-    type: 'tree' | 'flower';
+    type: MapObjectType;
   }> {
-    const out: Array<{
-      x: number;
-      y: number;
-      z: number;
-      type: 'tree' | 'flower';
-    }> = [];
+    const out: Array<{ x: number; y: number; z: number; type: MapObjectType }> =
+      [];
     for (const chunk of this.chunks.values()) {
       for (const object of chunk.objects) {
         const pos = object.position;
-        const type = object instanceof THREE.LOD ? 'tree' : 'flower';
+        let type: MapObjectType =
+          object instanceof THREE.LOD ? 'tree' : 'flower';
+        if (object instanceof Tree) type = object.isBush ? 'bush' : 'tree';
         out.push({ x: pos.x, y: pos.y, z: pos.z, type });
       }
     }

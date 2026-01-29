@@ -7,6 +7,7 @@ import {
   generateTreesForChunk,
   generateFlowersForChunk,
 } from './terrain-chunk-utilities';
+import { generateBushesForChunk } from './bushes';
 import {
   buildGeometry,
   createNoiseMaterial,
@@ -141,7 +142,6 @@ export function createChunkEntry(
     baseOakTrees: parameters.baseOakTrees,
     baseAspenTrees: parameters.baseAspenTrees,
     basePineTrees: parameters.basePineTrees,
-    baseBushes: parameters.baseBushes,
     centerX,
     centerZ,
     chunkPlaneWidth,
@@ -160,7 +160,18 @@ export function createChunkEntry(
     noiseGenerator: parameters.noiseGenerator,
   });
 
-  const objects = [...trees, ...flowers];
+  const bushes = generateBushesForChunk({
+    ...parameters,
+    baseBushes: parameters.baseBushes,
+    centerX,
+    centerZ,
+    chunkPlaneWidth,
+    chunkPlaneDepth,
+    sampleFromHeightData,
+    noiseGenerator: parameters.noiseGenerator,
+  });
+
+  const objects = [...trees, ...flowers, ...bushes];
   const lods = objects.filter(
     (object) => object instanceof THREE.LOD,
   ) as THREE.LOD[];
