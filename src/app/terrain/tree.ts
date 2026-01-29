@@ -8,11 +8,15 @@ export class Tree extends THREE.LOD {
     return Boolean(this.userData.isBush);
   }
 
-  set isBush(value: boolean) {
-    this.userData.isBush = value;
+  get mapColor(): string {
+    return String(this.userData.mapColor);
   }
 
-  static create(type: TreePreset, seed: number): Tree {
+  static create(
+    type: TreePreset,
+    seed: number,
+    mapColor: THREE.ColorRepresentation,
+  ): Tree {
     const treePrototype = new BaseTree();
     treePrototype.loadPreset(type);
     treePrototype.options.seed = seed;
@@ -22,7 +26,8 @@ export class Tree extends THREE.LOD {
     tree.addLevel(treePrototype, 0);
     tree.addLevel(new THREE.Object3D(), 480);
     const isBush = type.toLowerCase().includes('bush');
-    tree.isBush = isBush;
+    tree.userData.isBush = isBush;
+    tree.userData.mapColor = new THREE.Color(mapColor).getStyle();
     return tree;
   }
 }

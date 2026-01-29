@@ -1,18 +1,9 @@
 import * as THREE from 'three';
 import { terrainOptions } from '../terrain/terrain-options';
-
-type TerrainLike = {
-  getHeightAt: (x: number, z: number) => number;
-  getMapObjects?: () => Array<{
-    x: number;
-    y: number;
-    z: number;
-    type: 'tree' | 'flower' | 'bush';
-  }>;
-};
+import { Terrain } from '../terrain/terrain';
 
 export class FullscreenMap {
-  private terrain: TerrainLike;
+  private terrain: Terrain;
   private overlay: HTMLDivElement;
   private canvas: HTMLCanvasElement;
   private context: CanvasRenderingContext2D;
@@ -22,7 +13,7 @@ export class FullscreenMap {
   private redrawNext = false;
   private direction: THREE.Vector3 = new THREE.Vector3();
 
-  constructor(terrain: TerrainLike) {
+  constructor(terrain: Terrain) {
     this.terrain = terrain;
 
     this.overlay = document.createElement('div');
@@ -67,14 +58,13 @@ export class FullscreenMap {
     const cellSize = viewMeters / resolution;
 
     this.renderHeightmap(playerPos, resolution, half, cellSize);
-    if (this.terrain.getMapObjects)
-      this.renderMapObjects(
-        playerPos,
-        resolution,
-        half,
-        cellSize,
-        this.terrain.getMapObjects(),
-      );
+    this.renderMapObjects(
+      playerPos,
+      resolution,
+      half,
+      cellSize,
+      this.terrain.getMapObjects(),
+    );
     this.renderPlayerMarker(camera, half, resolution);
   }
 
@@ -143,6 +133,7 @@ export class FullscreenMap {
       y: number;
       z: number;
       type: 'tree' | 'flower' | 'bush';
+      mapColor: string;
     }>,
   ) {
     const flowerSize = Math.max(2, resolution * 0.003);
@@ -155,7 +146,7 @@ export class FullscreenMap {
       const py = Math.round(half - dz / cellSize);
       if (px < 0 || px >= resolution || py < 0 || py >= resolution) continue;
       this.context.beginPath();
-      this.context.fillStyle = 'hsl(80, 100%, 25%)';
+      this.context.fillStyle = item.mapColor;
       let radius = flowerSize;
       if (item.type === 'tree') radius = treeSize;
       else if (item.type === 'bush') radius = bushSize;

@@ -34,20 +34,19 @@ export class Terrain extends THREE.Group {
     super();
     this.skyController = skyController;
     this.noiseGenerator = new NoiseGenerator();
-    // Pre-generate a small pool of tree prototypes to clone per-chunk
     for (let index = 0; index < this.options.treePoolSize / 2; index += 1) {
       const seed = 42 + index;
       for (const type of ['Oak Medium', 'Oak Large'] as TreePreset[]) {
-        this.baseOakTrees.push(Tree.create(type, seed));
+        this.baseOakTrees.push(Tree.create(type, seed, '#2e8b57'));
       }
       for (const type of ['Aspen Medium', 'Aspen Large'] as TreePreset[]) {
-        this.baseAspenTrees.push(Tree.create(type, seed));
+        this.baseAspenTrees.push(Tree.create(type, seed, '#9fd98f'));
       }
       for (const type of ['Pine Medium', 'Pine Large'] as TreePreset[]) {
-        this.basePineTrees.push(Tree.create(type, seed));
+        this.basePineTrees.push(Tree.create(type, seed, '#1f5a1f'));
       }
       for (const type of ['Bush 1', 'Bush 3'] as TreePreset[]) {
-        this.baseBushes.push(Tree.create(type, seed));
+        this.baseBushes.push(Tree.create(type, seed, '#2f6b2f'));
       }
     }
     const sampleChunks = 4;
@@ -203,16 +202,26 @@ export class Terrain extends THREE.Group {
     y: number;
     z: number;
     type: MapObjectType;
+    mapColor: string;
   }> {
-    const out: Array<{ x: number; y: number; z: number; type: MapObjectType }> =
-      [];
+    const out: Array<{
+      x: number;
+      y: number;
+      z: number;
+      type: MapObjectType;
+      mapColor: string;
+    }> = [];
     for (const chunk of this.chunks.values()) {
       for (const object of chunk.objects) {
         const pos = object.position;
         let type: MapObjectType =
           object instanceof THREE.LOD ? 'tree' : 'flower';
-        if (object instanceof Tree) type = object.isBush ? 'bush' : 'tree';
-        out.push({ x: pos.x, y: pos.y, z: pos.z, type });
+        let mapColor = 'hsl(80, 100%, 25%)';
+        if (object instanceof Tree) {
+          type = object.isBush ? 'bush' : 'tree';
+          ({ mapColor } = object);
+        }
+        out.push({ x: pos.x, y: pos.y, z: pos.z, type, mapColor });
       }
     }
     return out;
