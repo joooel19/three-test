@@ -224,6 +224,20 @@ export class Terrain extends THREE.Group {
         out.push({ x: pos.x, y: pos.y, z: pos.z, type, mapColor });
       }
     }
+    // Ensure consistent draw order on the map: flowers -> bushes -> trees
+    const order: Record<MapObjectType, number> = {
+      flower: 0,
+      bush: 1,
+      tree: 2,
+    };
+    out.sort((left, right) => {
+      const leftOrder = order[left.type];
+      const rightOrder = order[right.type];
+      if (leftOrder !== rightOrder) return leftOrder - rightOrder;
+      // Fall back to y (height) then z for deterministic ordering within same type
+      if (left.y !== right.y) return left.y - right.y;
+      return left.z - right.z;
+    });
     return out;
   }
 }
